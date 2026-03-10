@@ -1,0 +1,1224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Benji Bakes</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+/* ================= COMMON RESET ================= */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:'Inter', sans-serif;
+  background:#f5fbff;
+  color:#222;
+  scroll-behavior: smooth;
+}
+
+h1,h2,h3{
+  font-family:'Playfair Display', serif;
+}
+
+button{
+  padding:12px 30px;
+  background:#ff4fa1;
+  border:none;
+  border-radius:25px;
+  color:#fff;
+  cursor:pointer;
+  transition: all 0.3s ease;
+}
+button:hover{
+  transform: scale(1.1);
+  box-shadow: 0 8px 20px rgba(255,79,161,0.3);
+}
+
+/* ================= NAVBAR ================= */
+.navbar{
+  background: linear-gradient(135deg, #a8d8ff 0%, #cdeeff 50%, #eaf7ff 100%);
+  backdrop-filter: blur(10px);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:18px 8%;;
+}
+.logo{
+  font-family: 'TiemposHeadline', serif;
+  font-size:26px;
+  font-weight:700;
+}
+
+.nav-right{
+  display:flex;
+  align-items:center;
+  gap:22px;
+}
+
+.nav-right i{
+  font-size:18px;
+  cursor:pointer;
+  transition: color 0.3s;
+}
+
+.nav-item{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  cursor:pointer;
+  font-size:14px;
+  color:#333;
+  transition:color 0.3s;
+}
+
+.nav-item:hover{
+  color:#ff4fa1;
+}
+
+.nav-right img{
+  width:38px;
+  border-radius:50%;
+}
+
+/* ================= HERO ================= */
+.hero{
+  position: relative;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  padding-left: 8%;
+  background: linear-gradient(135deg, #a8d8ff 0%, #cdeeff 50%, #a6d4f1 100%);
+  overflow: hidden;
+}
+
+
+/* Hero Text */
+.hero-text{
+  max-width:520px;
+  flex:1;
+  position: relative;
+  z-index: 2;
+  animation: fadeInUp 1.2s ease forwards;
+}
+.hero-text h1{
+  font-size:60px;
+  font-family: 'TiemposHeadline-Bold', serif;
+  line-height:1.2;
+  margin-bottom:15px;
+}
+.hero-text p{
+  font-size:16px;
+  font-family:'Gordita Regular', sans-serif;
+  margin-bottom:20px;
+}
+/* inside the <style> block */
+.hero-leaf{
+  position: absolute;
+  width: 180px;
+  opacity: 0.25;
+  z-index: 1;
+  pointer-events: none;
+  animation: floatLeaf 8s ease-in-out infinite;
+}
+/*Flower background image */
+/* Left Top Leaf */
+.leaf-left{
+  top: 10%;
+  left: 2%;
+  transform: rotate(-15deg);
+}
+
+/* Right Top Leaf */
+.leaf-right{
+  bottom: 5%;
+  right: 5%;
+  transform: rotate(25deg);
+}
+
+/* Bottom Leaf */
+.leaf-bottom{
+  bottom: 0;
+  left: 40%;
+  width: 220px;
+  opacity: 0.18;
+}
+
+/* Animation */
+@keyframes floatLeaf{
+  0%{ transform: translateY(0px) rotate(0deg); }
+  50%{ transform: translateY(20px) rotate(8deg); }
+  100%{ transform: translateY(0px) rotate(0deg); }
+}
+/* Cookie Image */
+.hero img.cookie-img{
+  position:absolute;
+  left:55%;
+  top:75%;
+  transform:translateY(-50%);
+  width:500px;
+  pointer-events:none;
+  z-index:2;
+  animation: floatCookie 4s ease-in-out infinite;
+}
+
+/* ================= HERO BACKGROUND EFFECTS ================= */
+
+/* Glass Leaves */
+.glass-leaf{
+  position: absolute;
+  background: rgba(255,255,255,0.15);
+  border-radius: 50%;
+  backdrop-filter: blur(8px);
+  z-index: 0;
+  animation: floatLeaves 15s ease-in-out infinite alternate;
+}
+
+
+/* Big Background Bubbles */
+.big-bubbles span{
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.2);
+  z-index: 0;
+}
+.big-bubbles span:nth-child(1){
+  width: 250px; height: 250px;
+  top: 20%; left: 10%;
+}
+.big-bubbles span:nth-child(2){
+  width: 200px; height: 200px;
+  top: 50%; right: 15%;
+}
+.big-bubbles span:nth-child(3){
+  width: 300px; height: 300px;
+  top: 35%; left: 60%;
+}
+
+/* Small Floating Bubbles */
+.small-bubbles{
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+.small-bubbles span{
+  position: absolute;
+  bottom: -50px;
+  width: 20px;
+  height: 20px;
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  animation: rise 8s infinite ease-in;
+}
+.small-bubbles span:nth-child(1){ left:10%; animation-duration: 6s; width:15px; height:15px;}
+.small-bubbles span:nth-child(2){ left:30%; animation-duration: 8s; width:25px; height:25px; animation-delay:2s;}
+.small-bubbles span:nth-child(3){ left:50%; animation-duration:7s; width:20px; height:20px; animation-delay:1s;}
+.small-bubbles span:nth-child(4){ left:70%; animation-duration:9s; width:18px; height:18px; animation-delay:3s;}
+.small-bubbles span:nth-child(5){ left:85%; animation-duration:10s; width:22px; height:22px; animation-delay:0s;}
+
+/* ================= HERO ANIMATIONS ================= */
+@keyframes rise{
+  0%{ transform: translateY(0) scale(1); opacity:0.6; }
+  50%{ opacity:0.8;}
+  100%{ transform: translateY(-1000px) scale(1.5); opacity:0;}
+}
+@keyframes fadeInUp{
+  0%{ opacity:0; transform: translateY(30px);}
+  100%{ opacity:1; transform: translateY(0);}
+}
+@keyframes floatCookie{
+  0%,100%{ transform: translateY(-50%) translateX(0);}
+  50%{ transform: translateY(-55%) translateX(10px);}
+}
+@keyframes floatLeaves{
+  0%{ transform: translateY(0px) rotate(0deg);}
+  50%{ transform: translateY(20px) rotate(15deg);}
+  100%{ transform: translateY(0px) rotate(0deg);}
+}
+.features {
+  padding: 80px 8%;
+  background: #fff;
+}
+
+/* Top Row: Heading left, Paragraph right */
+.features-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 50px;
+}
+
+.features-heading {
+  text-align: left;
+  flex: 1;
+}
+.feature{
+  padding:30px 20px;
+  border-radius:24px;
+  background: rgba(255,255,255,0.7);
+  backdrop-filter: blur(12px);
+  transition: all 0.35s ease;
+}
+.feature:hover{
+  transform: translateY(-12px);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+}
+
+
+.features-heading h2 {
+  font-size: 32px;
+  font-family: 'TiemposHeadline-Bold', serif;
+  line-height: 1.3;
+}
+
+.features-paragraph {
+  flex: 1;
+  text-align: right;
+  font-size: 16px;
+  font-family: 'Gordita Regular', sans-serif;
+  line-height: 1.6;
+  max-width: 400px;
+}
+
+/* Feature Icons Row */
+.features-icons {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.feature-circle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.feature-circle img {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: #f5f5f5;
+  padding: 15px;
+  margin-bottom: 12px;
+}
+
+.feature-circle p {
+  font-size: 14px;
+  font-weight: 500;
+  max-width: 100px;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .features-top {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .features-paragraph {
+    text-align: left;
+    font-family: 'Gordita Medium', sans-serif;
+    margin-top: 15px;
+  }
+  .features-icons {
+    justify-content: center;
+  }
+}
+/* 3rd Section Modern UI */
+/* ================= 3RD SECTION PREMIUM ================= */
+
+/* ================= BIG STILL BACKGROUND BUBBLES ================= */
+
+.about-ui .big-bubble {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.18);
+    backdrop-filter: blur(25px);
+    border: 1px solid rgba(255,255,255,0.4);
+    box-shadow: 0 30px 60px rgba(0,0,0,0.15);
+    z-index: 1;   /* Behind content, above background */
+}
+
+/* Top Left Big Bubble */
+.about-ui .big-bubble1 {
+    width: 300px;
+    height: 300px;
+    top: -80px;
+    left: -80px;
+}
+
+/* Bottom Right Big Bubble */
+.about-ui .big-bubble2 {
+    width: 350px;
+    height: 350px;
+    bottom: -120px;
+    right: -120px;
+}
+
+/* Center Soft Bubble */
+.about-ui .big-bubble3 {
+    width: 220px;
+    height: 220px;
+    top: 40%;
+    left: 60%;
+    transform: translate(-50%, -50%);
+}.about-section::after {
+    content: "";
+    position: absolute;
+    top: -40px;
+    right: -40px;
+    width: 250px;
+    height: 250px;
+
+    background: url("C:\Users\shery\OneDrive\leafs.png");
+
+    background-repeat: no-repeat;
+    background-size: contain;
+    opacity: 0.15;
+    pointer-events: none;
+}
+.about-ui {
+    position: relative;
+    padding: 140px 8%;
+    
+    /* Same gradient style as HERO */
+    background: linear-gradient(135deg, #a8d8ff 0%, #cdeeff 50%, #a6d4f1 100%);
+    height: 75vh;
+    padding-top: 40px;
+    align-items: flex-start;
+    overflow: hidden;
+}
+
+/* Background image overlay */
+.about-ui::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: url("dog-background.png") no-repeat center/cover;
+    opacity: 0.25;   /* soft blend */
+    z-index: 0;
+}
+
+/* Glass overlay layer */
+.about-ui::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(255,255,255,0.2);
+    backdrop-filter: blur(10px);
+    z-index: 1;
+}
+
+/* Layout */
+.about-container {
+    max-width: 1100px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 80px;
+    position: relative;
+    z-index: 3;
+}
+
+/* Dog UI Floating Effect */
+.about-image img {
+    width: 450px;
+    filter: drop-shadow(0 30px 40px rgba(0,0,0,0.3));
+    animation: floatDog 4s ease-in-out infinite;
+    transition: 0.4s ease;
+}
+
+.about-image img:hover {
+    transform: scale(1.08);
+    filter: drop-shadow(0 45px 55px rgba(0,0,0,0.4));
+}
+
+
+/* Typography */
+.about-content h2 {
+    font-size: 38px;
+    margin-bottom: 20px;
+}
+
+.about-content p {
+    font-size: 16px;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+/* Animated Glass Bubbles */
+.bubbles span {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.3);
+    backdrop-filter: blur(6px);
+    animation: bubbleRise 12s infinite linear;
+    z-index: 2;
+}
+
+/* Different sizes */
+.bubbles span:nth-child(1){ width:120px;height:120px; left:5%; bottom:-100px;}
+.bubbles span:nth-child(2){ width:70px;height:70px; left:20%; bottom:-60px;}
+.bubbles span:nth-child(3){ width:150px;height:150px; right:10%; bottom:-120px;}
+.bubbles span:nth-child(4){ width:90px;height:90px; right:25%; bottom:-80px;}
+.bubbles span:nth-child(5){ width:60px;height:60px; left:45%; bottom:-50px;}
+.bubbles span:nth-child(6){ width:110px;height:110px; right:40%; bottom:-100px;}
+
+@keyframes bubbleRise {
+    0% {
+        transform: translateY(0) scale(1);
+        opacity: 0.4;
+    }
+    100% {
+        transform: translateY(-900px) scale(1.3);
+        opacity: 0;
+    }
+}
+
+.section4 {
+    height: 100vh;
+    background: linear-gradient(to bottom, #f0f9ff, #ffffff);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.product-wrapper {
+    width: 90%;
+    max-width: 1200px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+}
+
+/* Background soft circles */
+
+/* ================= LEFT COOKIE IN BUBBLE ================= */
+
+.cookie-left {
+    position: relative;
+    width: 300px;
+    height: 300px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Glass Bubble */
+.cookie-left::before {
+    content: "";
+    position: absolute;
+    width: 260px;
+    height: 260px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(25px);
+    border: 1px solid rgba(255,255,255,0.5);
+    box-shadow: 0 25px 45px rgba(0,0,0,0.15);
+}
+
+/* Cookie inside bubble */
+.cookie-left img {
+    width: 220px;
+    position: relative;
+    z-index: 1;
+    filter: drop-shadow(0 20px 30px rgba(0,0,0,0.2));
+    animation: floatLeft 4s ease-in-out infinite;
+}
+
+@keyframes floatLeft {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+
+/* LEFT COOKIE UI Effect */
+.cookie-left img {
+    width: 280px;
+    filter: drop-shadow(0 20px 30px rgba(0,0,0,0.2));
+    animation: floatLeft 4s ease-in-out infinite;
+}
+
+@keyframes floatLeft {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+/* RIGHT COOKIE DIFFERENT EFFECT */
+.cookie-right img {
+    width: 220px;
+    filter: drop-shadow(0 20px 30px rgba(0,0,0,0.2));
+    animation: floatLeft 4s ease-in-out infinite;
+}
+
+@keyframes rotateCookie {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+/* ---------------- RIGHT COOKIE ---------------- */
+
+.cookie-right {
+    position: relative;
+    right: -190px;   /* Push more right */
+}
+
+.cookie-right img {
+    width: 200px;
+    filter: drop-shadow(0 25px 35px rgba(0,0,0,0.25));
+}
+
+/* Middle Content */
+.product-content {
+    text-align: center;
+    max-width: 420px;
+}
+
+.product-content h2 {
+    font-size: 34px;
+    margin-bottom: 10px;
+}
+
+.product-content h2 span {
+    color: #ff4da6;
+}
+
+.product-content h3 {
+    font-size: 22px;
+    margin-bottom: 15px;
+}
+
+.product-content p {
+    font-size: 16px;
+    color: #555;
+    margin-bottom: 25px;
+}
+
+/* Button */
+.order-btn {
+    padding: 12px 28px;
+    border-radius: 30px;
+    border: none;
+    background: linear-gradient(to right, #ff4da6, #ff0080);
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.order-btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(255,0,128,0.4);
+}
+
+.section5 {
+    padding: 100px 0;
+    background: linear-gradient(to bottom, #ffffff, #f6fbff);
+    text-align: center;
+}
+
+.news-container {
+    width: 85%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.section-title {
+    font-size: 36px;
+    margin-bottom: 60px;
+}
+
+.section-title span {
+    color: #ff4da6;
+}
+
+/* Cards Layout */
+.news-cards {
+    display: flex;
+    gap: 30px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* News Card */
+.news-card {
+    background: white;
+    width: 320px;
+    padding: 25px;
+    border-radius: 20px;
+    text-align: left;
+    transition: 0.4s ease;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Hover UI Glow Effect */
+.news-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        120deg,
+        transparent,
+        rgba(255, 77, 166, 0.15),
+        transparent
+    );
+    transition: 0.6s;
+}
+
+.news-card:hover::before {
+    left: 100%;
+}
+
+.news-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+}
+
+/* Image */
+.news-card img {
+    width: 100%;
+    border-radius: 15px;
+    margin-bottom: 15px;
+}
+
+/* Text */
+.news-card h3 {
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.news-card p {
+    font-size: 14px;
+    color: #555;
+    margin-bottom: 15px;
+}
+
+/* Link */
+.news-card a {
+    text-decoration: none;
+    font-weight: bold;
+    color: #ff4da6;
+    transition: 0.3s;
+}
+
+.news-card a:hover {
+    color: #ff0080;
+}
+
+.section6 {
+    padding: 100px 0;
+
+    /* SAME AS HERO BACKGROUND */
+  background: linear-gradient(135deg, #a8d8ff 0%, #cdeeff 50%, #a6d4f1 100%);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+}
+
+.offer-wrapper {
+    width: 85%;
+    max-width: 1200px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 40px;
+}
+
+/* Text */
+.offer-content {
+    max-width: 500px;
+}
+
+.offer-content h2 {
+    font-size: 40px;
+    margin-bottom: 20px;
+    line-height: 1.3;
+}
+
+.offer-content span {
+    color: #ff4da6;
+}
+
+.offer-content p {
+    font-size: 16px;
+    margin-bottom: 30px;
+    color: #e0f7ff;
+}
+
+/* Button */
+.offer-btn {
+    padding: 14px 35px;
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(to right, #ff4da6, #ff0080);
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s ease;
+    box-shadow: 0 10px 25px rgba(255, 0, 128, 0.4);
+}
+
+.offer-btn:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 15px 35px rgba(255, 0, 128, 0.6);
+}
+.section-last {
+    padding: 100px 0;
+
+    /* Same as hero background */
+    background: linear-gradient(to bottom, #f0f9ff, #ffffff);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+}
+
+.last-wrapper {
+    width: 85%;
+    max-width: 1200px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 50px;
+}
+/* ================= NEW PROMO SECTION ================= */
+
+.promo-section {
+    position: relative;
+    height: 65vh;   /* Shorter than full screen */
+    padding: 80px 8%;
+
+    /* SAME HERO GRADIENT */
+    background: linear-gradient(135deg, #a8d8ff 0%, #cdeeff 50%, #a6d4f1 100%);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+/* Glass overlay like hero */
+.promo-section::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(10px);
+    z-index: 0;
+}
+
+.promo-container {
+    width: 100%;
+    max-width: 1200px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 60px;
+    position: relative;
+    z-index: 2;
+}
+
+/* Text Content */
+.promo-content {
+    max-width: 500px;
+}
+
+.promo-content h2 {
+    font-size: 40px;
+    margin-bottom: 20px;
+}
+
+.promo-content h2 span {
+    color: hsl(0, 0%, 6%);
+}
+
+.promo-content p {
+    font-size: 16px;
+    line-height: 1.7;
+    margin-bottom: 25px;
+    color: #333;
+}
+
+/* Button */
+.promo-btn {
+    padding: 12px 30px;
+    border-radius: 30px;
+    border: none;
+    background: linear-gradient(to right, #ff4da6, #ff0080);
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.promo-btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 25px rgba(255,0,128,0.4);
+}
+
+/* Image UI Effect */
+.promo-image img {
+    width: 320px;
+    filter: drop-shadow(0 30px 40px rgba(0,0,0,0.3));
+    animation: floatPromo 4s ease-in-out infinite;
+    transition: 0.4s ease;
+}
+
+.promo-image img:hover {
+    transform: scale(1.08);
+}
+
+@keyframes floatPromo {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+/* Left Content */
+.last-content {
+    max-width: 500px;
+}
+
+.last-content h2 {
+    font-size: 40px;
+    margin-bottom: 20px;
+}
+
+.last-content span {
+    color: #ff4da6;
+}
+
+.last-content p {
+    font-size: 16px;
+    margin-bottom: 20px;
+    color: #0b0b0b;
+}
+
+.contact-info p {
+    margin-bottom: 10px;
+}
+
+/* Button */
+.contact-btn {
+    margin-top: 20px;
+    padding: 14px 35px;
+    background: linear-gradient(to right, #ff4da6, #ff0080);
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s ease;
+    box-shadow: 0 10px 25px rgba(255, 0, 128, 0.4);
+}
+
+.contact-btn:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 15px 35px rgba(255, 0, 128, 0.6);
+}
+
+/* Right Image UI Effect */
+.last-image {
+    position: relative;
+}
+
+/* Glass Glow Background Behind Image */
+.last-image::before {
+    content: "";
+    position: absolute;
+    width: 380px;
+    height: 380px;
+    background: radial-gradient(circle, rgba(255, 77, 166, 0.3), transparent 70%);
+    border-radius: 50%;
+    bottom: 150%;
+    right: -190px;   /* Push more right */
+    transform: translate(-50%, -50%);
+    filter: blur(40px);
+    z-index: 0;
+}
+/* Image */
+.last-image img {
+    width: 250px;
+
+    position: relative;
+    z-index: 1;
+    transition: 0.4s ease;
+}
+.last-image {
+    position: relative;
+    margin-left: 180px;  /* pushes it right cleanly */
+}
+
+/* Hover Effect */
+.last-image img:hover {
+    transform: scale(1.05) rotate(-3deg);
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+  <div class="logo">BENJI BAKES</div>
+  <div class="nav-right">
+    <div class="nav-item"></i><span>Home</span></div>
+    <div class="nav-item"></i><span>Component</span></div>
+    <div class="nav-item"><span>Checkout</span></div>
+    <div class="nav-item"><span>Product</span></div>
+    <div class="nav-item"><i class="fas fa-shopping-cart"></i>
+</div>
+</header>
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text">
+    <h1>Finest Taste, Tasteful Passion</h1>
+    <p>Lorem ipsum dolor sit amet, consectetur <br>adipiscing elit. Aenean posuere mollis.<br> Proin mattis molestie.</p>
+    <button>View All Products</button>
+    <img class="cookie-img" src="C:\Users\shery\OneDrive\Desktop\Intlum Task\Image\Images\Cookies.png" alt="Cookies">
+  </div>
+
+  <img class="hero-flower"
+       src="../Image/Images/Flower-2.png"
+       alt="soft pastel flower graphic along bottom center of hero" />
+
+  <!-- Glass leaves -->
+  <div class="glass-leaf leaf1"></div>
+  <div class="glass-leaf leaf2"></div>
+  <div class="glass-leaf leaf3"></div>
+<!-- Decorative Leaves -->
+<img src="C:\Users\shery\OneDrive\Desktop\Intlum Task\Image\Images\Flower-2.png" class="hero-leaf leaf-left" alt="leaf">
+<img src="C:\Users\shery\OneDrive\Desktop\Intlum Task\Image\Images\Flower-3.png" class="hero-leaf leaf-right" alt="leaf">
+<img src="C:\Users\shery\OneDrive\Desktop\Intlum Task\Image\Images\Flower-1.png" class="hero-leaf leaf-bottom" alt="leaf">
+  <!-- Big bubbles -->
+  <div class="big-bubbles">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+
+  <!-- Small floating bubbles -->
+  <div class="small-bubbles">
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features">
+  <div class="features-top">
+    <!-- Left Heading -->
+    <div class="features-heading">
+      <h2>Four goals of <br><b>Hungry Bites's</b></h2>
+    </div>
+
+    <!-- Right Paragraph -->
+    <div class="features-paragraph">
+      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aenean posuere tincidunt mollis. Proin molestie mattis molestie.</p>
+    </div>
+  </div>
+
+  <!-- Row of Feature Icons -->
+  <div class="features-icons">
+    <div class="feature">
+      <img src="C:\Users\shery\OneDrive\Desktop\Intlum Task\Image\Images\Strong-Taste.png" alt="Strong Taste">
+      <p>Strong taste</p>
+    </div>
+    <div class="feature">
+      <img src="C:\Users\shery\OneDrive\Desktop\Intlum Task\Image\Images\Nutrition-balance.png" alt="Nutrition Balance">
+      <p>Flavour / Nutrition balance</p>
+    </div>
+    <div class="feature">
+      <img src="C:\Users\shery\OneDrive\Desktop\Intlum Task\Image\Images\Inspirational-bold.png" alt="Inspirational Bold">
+      <p>Inspirational bold, unique</p>
+    </div>
+    <div class="feature">
+      <img src="C:\Users\shery\OneDrive\Desktop\Intlum Task\Image\Images\Flexible-and-scalable.png" alt="Flexible Scalable">
+      <p>Flexible and scalable</p>
+    </div>
+  </div>
+</section>
+<section class="about-ui">
+    <!-- big background bubbles controlled by .about-ui .big-bubble* rules -->
+    <div class="big-bubble big-bubble1"></div>
+    <div class="big-bubble big-bubble2"></div>
+    <div class="big-bubble big-bubble3"></div>
+
+    <div class="bubbles">
+        <div class="bubble bubble1"></div>
+    <div class="bubble bubble2"></div>
+    <div class="bubble bubble3"></div>
+
+    </div>
+
+    <div class="about-container">
+
+        <div class="about-image">
+            <img src="C:\Users\shery\Downloads\APP DOWNLOADS\Dog.png" alt="Benji Dog">
+        </div>
+
+        <div class="about-content">
+            <h2>About Benji</h2>
+            <div class="column-text">
+            <p>
+                Lorem ispum dolor sit amet, consectetur adipiscing elit.<br>
+                 Aenean posuere mollis. Proin mattis<br> molestie.<br> 
+
+                 <p>Curabitur tincidunt, velit id rutrum euismod, diam ex<br>
+                pharetra nisi, quis maximus purus ipsum at lac us.<br>
+              pretium pretium. Phasellus ante eros, maximus sit amet<br>
+            rius et, fermentum auctor felis.</p>
+        </div>
+        <div class="bubbles">
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+</div>
+ <!-- Moving Bubbles -->
+        <span class="bubble move b1"></span>
+        <span class="bubble move b2"></span>
+        <span class="bubble move b3"></span>
+
+        <!-- Still Bubbles -->
+        <span class="bubble still s1"></span>
+        <span class="bubble still s2"></span>
+        <span class="bubble still s3"></span>
+    </div>
+</section>
+
+<section class="section4">
+    <div class="product-wrapper">
+
+        <!-- Background UI Shapes -->
+        <div class="bg-circle left"></div>
+        <div class="bg-circle right"></div>
+
+        <!-- Left Cookie -->
+        <div class="cookie-left">
+            <img src="C:\Users\shery\Downloads\APP DOWNLOADS\Cookiees 2.png" alt="Chocolate Cookie">
+        </div>
+
+        <!-- Middle Content -->
+        <div class="product-content">
+            <h2>Explore our <span><b>Products</b></span></h2>
+            <p>
+              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aenean posuere<br> tincidunt mollis. Proin mattis molestie.
+            </p>
+            <h3>Chocolate Cookie</h3>
+            <p>
+               Lorem ipsum dolor sit amet, consectetur<br> adipiscing elit. Aenean posuere tincidunt mollis. <br>Proin molestie mattis molestie.
+            </p>
+            <button class="order-btn">Order Now</button>
+        </div>
+
+        <!-- Right Cookie -->
+        <div class="cookie-right">
+            <img src="C:\Users\shery\Downloads\APP DOWNLOADS\Cookiee 3x.png" alt="Cookie">
+        </div>
+
+    </div>
+</section>
+
+<section class="section5">
+    <div class="news-container">
+        <h2 class="section-title">We are in the <span>News</span></h2>
+<p>Lorem ispum dolor sit amet, consectetur adipiscing elit. Aenean posuere <br>tincidunt mollis. Proin molestie mattis molestie.</p>
+        <div class="news-cards">
+
+            <div class="news-card">
+                <img src="C:\Users\shery\Downloads\APP DOWNLOADS\Cookiee 4.png" alt="News 1">
+                <h3>Lorem ipsum dolor sit<br> amet,conse ctetur</h3>
+                <p>
+                    Lorem ispum dolor sit amet, conse ctetur<br> adipiscing elit. Aenean posuere....
+                </p>
+                <a href="#">Read More →</a>
+            </div>
+
+            <div class="news-card">
+                <img src="C:\Users\shery\Downloads\APP DOWNLOADS\Cookiee 5.png" alt="News 2">
+                <h3>Lorem ipsum dolor sit amet,conse ctetur<br>adipiscring elit. Aenean posuere...</h3>
+                <p>
+                    Lorem ispum dolor sit amet, conse ctetur<br> adipiscing elit. Aenean posuere....
+                </p>
+                <a href="#">Read More →</a>
+            </div>
+
+            <div class="news-card">
+                <img src="C:\Users\shery\Downloads\APP DOWNLOADS\Cookiee 6.png" alt="News 3">
+                <h3>Lorem ipsum dolor sit amet,conse ctetur<br>adipiscring elit. Aenean posuere...</h3>
+                <p>
+                    Benji Bakes announces expansion to multiple
+                    cities with new production units.
+                </p>
+                <a href="#">Read More →</a>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section class="section6">
+    <div class="offer-wrapper">
+
+        <!-- Left Content -->
+        <div class="offer-content">
+            <h2>Get <span><mark>10%</mark></span> Off for your <span><br>first purchase</h2>
+            <p>
+            Lorem ispum dolor sit amet,consectetur adipiscing elit.Aenean posuere.
+            </p>
+            <button class="offer-btn">Order Today!</button>
+          </div>
+</section>
+          <section class="section-last">
+    <div class="last-wrapper">
+
+        <!-- Left Content -->
+        <div class="last-content">
+            <h2>Contact <span>Us</span></h2>
+            <p>
+                Have questions about our delicious cookies? Want to place
+                a bulk order or collaborate with us? We’d love to hear from you.
+                Reach out and let’s make something sweet together.
+            </p>
+
+            <div class="contact-info">
+                <p><strong>Email:</strong> info@benjibakes.com</p>
+                <p><strong>Phone:</strong> +91 98765 43210</p>
+            </div>
+
+            <button class="contact-btn">Send Message</button>
+        </div>
+
+        <!-- Right Image -->
+        <div class="last-image">
+            <img src="C:\Users\shery\Downloads\APP DOWNLOADS\Cookiee 7.png" alt="Contact Image">
+        </div>
+
+    </div>
+</section>
+</body>
+</html>
